@@ -72,7 +72,7 @@ app.post('/api/license/activate', (req, res) => {
     if (!licenseKey) {
         return res.status(400).json({ error: 'License key is required.' });
     }
-    const managerUser = database_1.db.getUsers().find(u => u.phoneNumber !== 'superadmin');
+    const managerUser = database_1.db.getUsers().find(u => u.phoneNumber !== 'superadmin' && u.storeName);
     const storeName = managerUser?.storeName || 'ShopPulse';
     const expectedKey = generateLicenseKey(storeName);
     const sanitizedInput = licenseKey.trim().toUpperCase();
@@ -948,7 +948,7 @@ app.post('/api/sales/checkout', (req, res) => {
         });
     }
     // 2. Second Pass: Apply changes (Atomicity in JS event loop)
-    const managerUser = database_1.db.getUsers().find(u => u.phoneNumber !== 'superadmin');
+    const managerUser = database_1.db.getUsers().find(u => u.phoneNumber !== 'superadmin' && u.storeName);
     const storeName = managerUser?.storeName || 'ShopPulse';
     // Abbreviate Store Name
     const cleanStore = storeName.replace(/[^a-zA-Z0-9 ]/g, '').toUpperCase().trim();

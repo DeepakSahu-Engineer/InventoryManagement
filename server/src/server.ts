@@ -92,7 +92,7 @@ app.post('/api/license/activate', (req: Request, res: Response) => {
     return res.status(400).json({ error: 'License key is required.' });
   }
 
-  const managerUser = db.getUsers().find(u => u.phoneNumber !== 'superadmin');
+  const managerUser = db.getUsers().find(u => u.phoneNumber !== 'superadmin' && u.storeName);
   const storeName = managerUser?.storeName || 'ShopPulse';
 
   const expectedKey = generateLicenseKey(storeName);
@@ -1096,7 +1096,7 @@ app.post('/api/sales/checkout', (req: Request, res: Response) => {
   }
 
   // 2. Second Pass: Apply changes (Atomicity in JS event loop)
-  const managerUser = db.getUsers().find(u => u.phoneNumber !== 'superadmin');
+  const managerUser = db.getUsers().find(u => u.phoneNumber !== 'superadmin' && u.storeName);
   const storeName = managerUser?.storeName || 'ShopPulse';
   
   // Abbreviate Store Name
