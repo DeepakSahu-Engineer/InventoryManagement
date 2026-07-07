@@ -1,0 +1,15 @@
+{
+  "name": "inventory-management-system",
+  "version": "1.0.0",
+  "description": "Premium Inventory Management System with zero-install database",
+  "scripts": {
+    "install-all": "npm install && npm install --prefix client && npm install --prefix server",
+    "dev": "concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "build": "npm run build --prefix client && npm run build --prefix server",
+    "start": "npm run start --prefix server",
+    "build-exe": "npm run build && npx pkg server/ --targets node18-win-x64 --output inventory.exe && C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe /target:winexe /win32icon:shoppulse.ico /out:ShopPulse.exe Launcher.cs && C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe /target:winexe /win32icon:shoppulse.ico /resource:inventory.exe /resource:ShopPulse.exe /out:Setup.exe Installer.cs && powershell -Command \"Remove-Item -ErrorAction SilentlyContinue inventory.exe, ShopPulse.exe\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "users": [
+    {
+      "id": "usr_admin",
+      "phoneNumber": "+919999999999",
+      "name": "Store Manager",
+      "createdAt": "2026-07-04T15:44:29.300Z",
+      "backupInterval": "weekly",
+      "lastBackupDate": "2026-07-06T13:11:01.478Z"
+    },
+    {
+      "id": "usr_t7fej2hpj",
+      "phoneNumber": "7378612920",
+      "name": "User 2920",
+      "createdAt": "2026-07-04T15:48:35.108Z",
+      "backupInterval": "weekly",
+      "lastBackupDate": "2026-07-06T13:11:01.478Z"
+    },
+    {
+      "id": "usr_hig9wyfxw",
+      "phoneNumber": "7974110165",
+      "name": "Deepk Sahu",
+      "storeName": "Adya Store",
+      "currency": "INR",
+      "createdAt": "2026-07-04T17:02:33.072Z",
+      "password": "1015P@ssw0rd",
+      "backupInterval": "weekly",
+      "lastBackupDate": "2026-07-06T13:11:20.311Z"
+    },
+    {
+      "id": "usr_superadmin",
+      "phoneNumber": "superadmin",
+      "name": "Super Admin",
+      "storeName": "Licensing Admin",
+      "password": "1015P@ssw0rd",
+      "currency": "INR",
+      "createdAt": "2026-07-06T12:33:45.545Z",
+      "backupInterval": "weekly",
+      "lastBackupDate": "2026-07-06T13:11:01.478Z"
+    },
+    {
+      "id": "usr_u9xa3yzrl",
+      "phoneNumber": "9827859288",
+      "name": "pallaviSao",
+      "storeName": "Adya Store",
+      "password": "7378612920",
+      "currency": "INR",
+      "createdAt": "2026-07-07T15:12:43.013Z",
+      "permissions": {
+        "hardReset": false,
+        "deleteBill": false,
+        "addUser": false
+      },
+      "backupInterval": "weekly",
+      "lastBackupDate": "2026-07-07T15:53:27.212Z"
+    }
+  ],
+  "items": [
+    {
+      "id": "item_ofymf7rxn",
+      "sku": "SKU-183816",
+      "name": "ACECLO plus",
+      "description": "",
+      "category": "General",
+      "quantity": 62,
+      "minStockLevel": 5,
+      "price": 100,
+      "cost": 90,
+      "supplierId": null,
+      "packSize": "10",
+      "company": "",
+      "formula": "",
+      "unitSize": 10,
+      "shortName": "",
+      "rackNo": "",
+      "gstPercent": 5,
+      "unactive": false,
+      "alert": false,
+      "hsnCode": "3004",
+      "createdAt": "2026-07-07T07:59:43.816Z",
+      "updatedAt": "2026-07-07T15:19:32.871Z"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "spl_ul6xohyt0",
+      "name": "MAHESH",
+      "phone": "9876543212",
+      "email": "",
+      "address": "dURG",
+      "balance": 0,
+      "createdAt": "2026-07-07T08:00:14.851Z"
+    }
+  ],
+  "customers": [],
+  "transactions": [
+    {
+      "id": "tx_pftspdzc7",
+      "itemId": "item_ofymf7rxn",
+      "type": "IN",
+      "quantity": 10,
+      "unitPrice": 90,
+      "totalPrice": 90,
+      "date": "2026-07-07T08:00:21.758Z",
+      "partyId": "spl_ul6xohyt0",
+      "partyType": "supplier",
+      "paymentMethod": "CASH",
+      "notes": "Purchase order request",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T08:00:21.758Z"
+    },
+    {
+      "id": "tx_d05lknu2i",
+      "itemId": "item_ofymf7rxn",
+      "type": "OUT",
+      "quantity": 8,
+      "unitPrice": 100,
+      "totalPrice": 80,
+      "date": "2026-07-07T14:25:45.690Z",
+      "partyId": null,
+      "partyType": "direct",
+      "paymentMethod": "CASH",
+      "notes": "POS Cart Checkout",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T14:25:45.692Z"
+    },
+    {
+      "id": "tx_xj464jat4",
+      "itemId": "item_ofymf7rxn",
+      "type": "IN",
+      "quantity": 10,
+      "unitPrice": 90.45,
+      "totalPrice": 90.45,
+      "date": "2026-07-07T15:15:14.524Z",
+      "partyId": null,
+      "partyType": "direct",
+      "paymentMethod": "CASH",
+      "notes": "Purchase order request",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T15:15:14.524Z"
+    },
+    {
+      "id": "tx_t4p24ysep",
+      "itemId": "item_ofymf7rxn",
+      "type": "IN",
+      "quantity": 30,
+      "unitPrice": 90,
+      "totalPrice": 90,
+      "date": "2026-07-07T15:18:28.659Z",
+      "partyId": null,
+      "partyType": "direct",
+      "paymentMethod": "CASH",
+      "notes": "Purchase order request",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T15:18:28.659Z"
+    },
+    {
+      "id": "tx_m0bg5txkw",
+      "itemId": "item_ofymf7rxn",
+      "type": "IN",
+      "quantity": 20,
+      "unitPrice": 90,
+      "totalPrice": 90,
+      "date": "2026-07-07T15:19:32.872Z",
+      "partyId": null,
+      "partyType": "direct",
+      "paymentMethod": "CASH",
+      "notes": "Purchase order request",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T15:19:32.872Z"
+    }
+  ],
+  "ledger": [
+    {
+      "id": "led_5bcdof6ur",
+      "date": "2026-07-07T08:00:21.760Z",
+      "partyId": "spl_ul6xohyt0",
+      "partyType": "supplier",
+      "transactionType": "PURCHASE",
+      "type": "credit",
+      "amount": 94.5,
+      "balanceAfter": 0,
+      "description": "Bulk Purchase Received (CASH): 1x ACECLO plus",
+      "referenceId": "pinv_hizi4y61n",
+      "paymentMethod": "CASH",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T08:00:21.760Z"
+    },
+    {
+      "id": "led_flq4pdcug",
+      "date": "2026-07-07T14:25:45.690Z",
+      "partyId": null,
+      "partyType": "general",
+      "transactionType": "SALE",
+      "type": "debit",
+      "amount": 80,
+      "balanceAfter": 0,
+      "description": "POS Checkout (CASH): 8x ACECLO plus",
+      "referenceId": "APLE_0001",
+      "paymentMethod": "CASH",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T14:25:45.693Z"
+    },
+    {
+      "id": "led_4ii6a51cm",
+      "date": "2026-07-07T15:15:14.526Z",
+      "partyId": null,
+      "partyType": "general",
+      "transactionType": "PURCHASE",
+      "type": "credit",
+      "amount": 88.3021064625,
+      "balanceAfter": 0,
+      "description": "Bulk Purchase Received (CASH): 1x ACECLO plus",
+      "referenceId": "pinv_h3nf1igvz",
+      "paymentMethod": "CASH",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T15:15:14.526Z"
+    },
+    {
+      "id": "led_iogendcds",
+      "date": "2026-07-07T15:18:28.661Z",
+      "partyId": null,
+      "partyType": "general",
+      "transactionType": "PURCHASE",
+      "type": "credit",
+      "amount": 94.5,
+      "balanceAfter": 0,
+      "description": "Bulk Purchase Received (CASH): 1x ACECLO plus",
+      "referenceId": "pinv_senng7gdl",
+      "paymentMethod": "CASH",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T15:18:28.661Z"
+    },
+    {
+      "id": "led_3fkh536l8",
+      "date": "2026-07-07T15:19:32.875Z",
+      "partyId": null,
+      "partyType": "general",
+      "transactionType": "PURCHASE",
+      "type": "credit",
+      "amount": 94.5,
+      "balanceAfter": 0,
+      "description": "Bulk Purchase Received (CASH): 1x ACECLO plus",
+      "referenceId": "pinv_2ni62krxr",
+      "paymentMethod": "CASH",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T15:19:32.875Z"
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "id": "pinv_hizi4y61n",
+      "supplierId": "spl_ul6xohyt0",
+      "paymentMethod": "CASH",
+      "items": [
+        {
+          "itemId": "item_ofymf7rxn",
+          "name": "ACECLO plus",
+          "sku": "SKU-183816",
+          "quantity": 1,
+          "unitCost": 90,
+          "batchNumber": "",
+          "expiryDate": "",
+          "hsn": "300490",
+          "discountPercent": 0,
+          "gstPercent": 5,
+          "sellingPrice": 100
+        }
+      ],
+      "totalAmount": 94.5,
+      "notes": "Purchase order request",
+      "status": "RECEIVED",
+      "date": "2026-07-07T00:00:00.000Z",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T08:00:19.214Z"
+    },
+    {
+      "id": "pinv_h3nf1igvz",
+      "supplierId": null,
+      "paymentMethod": "CASH",
+      "items": [
+        {
+          "itemId": "item_ofymf7rxn",
+          "name": "ACECLO plus",
+          "sku": "SKU-183816",
+          "quantity": 1,
+          "unitCost": 90.45,
+          "batchNumber": "",
+          "expiryDate": "",
+          "hsn": "300490",
+          "discountPercent": 2.13,
+          "gstPercent": 5,
+          "sellingPrice": 100,
+          "schemePercent": 5,
+          "freeQty": 0
+        }
+      ],
+      "totalAmount": 88.3021064625,
+      "notes": "Purchase order request",
+      "status": "RECEIVED",
+      "date": "2026-07-07T00:00:00.000Z",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T15:15:11.839Z"
+    },
+    {
+      "id": "pinv_senng7gdl",
+      "supplierId": null,
+      "paymentMethod": "CASH",
+      "items": [
+        {
+          "itemId": "item_ofymf7rxn",
+          "name": "ACECLO plus",
+          "sku": "SKU-183816",
+          "quantity": 1,
+          "unitCost": 90,
+          "batchNumber": "",
+          "expiryDate": "",
+          "hsn": "300490",
+          "discountPercent": 0,
+          "gstPercent": 5,
+          "sellingPrice": 100,
+          "schemePercent": 0,
+          "freeQty": 2
+        }
+      ],
+      "totalAmount": 94.5,
+      "notes": "Purchase order request",
+      "status": "RECEIVED",
+      "date": "2026-07-07T00:00:00.000Z",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T15:18:26.212Z"
+    },
+    {
+      "id": "pinv_2ni62krxr",
+      "supplierId": null,
+      "paymentMethod": "CASH",
+      "items": [
+        {
+          "itemId": "item_ofymf7rxn",
+          "name": "ACECLO plus",
+          "sku": "SKU-183816",
+          "quantity": 1,
+          "unitCost": 90,
+          "batchNumber": "",
+          "expiryDate": "",
+          "hsn": "300490",
+          "discountPercent": 0,
+          "gstPercent": 5,
+          "sellingPrice": 100,
+          "schemePercent": 0,
+          "freeQty": 1
+        }
+      ],
+      "totalAmount": 94.5,
+      "notes": "Purchase order request",
+      "status": "RECEIVED",
+      "date": "2026-07-07T00:00:00.000Z",
+      "performedBy": "Deepk Sahu",
+      "createdAt": "2026-07-07T15:19:29.619Z"
+    }
+  ],
+  "purchaseDrafts": [],
+  "posDrafts": [],
+  "licenseConfig": {
+    "firstRunDate": "2026-07-06T12:33:45.545Z",
+    "isActivated": false
+  },
+  "resetLog": {
+    "performedBy": "Deepk Sahu",
+    "phoneNumber": "7974110165",
+    "date": "2026-07-07T07:59:05.794Z"
+  }
+}
