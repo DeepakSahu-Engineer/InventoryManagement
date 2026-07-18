@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Plus, Minus, Trash2, ShoppingCart, ShieldAlert, Camera } from 'lucide-react';
 import BarcodeCameraScanner from './BarcodeCameraScanner';
+import UPIPaymentModal from './UPIPaymentModal';
 
 interface POSBillingProps {
   items: any[];
@@ -42,9 +43,10 @@ export default function POSBilling({
   const [customerSearchQuery, setCustomerSearchQuery] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   
-  const [paymentMethod, setPaymentMethod] = useState<'CASH' | 'CREDIT' | 'SPLIT'>('CASH');
+  const [paymentMethod, setPaymentMethod] = useState<'CASH' | 'CREDIT' | 'SPLIT' | 'UPI'>('CASH');
   const [cashPaidAmount, setCashPaidAmount] = useState('');
   const [cashReceivedAmount, setCashReceivedAmount] = useState('');
+  const [showUPIModal, setShowUPIModal] = useState(false);
   const [applyExtraToOutstanding, setApplyExtraToOutstanding] = useState(true);
   const [notes, setNotes] = useState('');
 
@@ -308,8 +310,19 @@ export default function POSBilling({
         return;
       }
     }
+    if (paymentMethod === 'UPI') {
+      if (!user?.upiId) {
+        setError('Store UPI ID is not configured. Please configure it in Settings first.');
+        return;
+      }
+    }
     setError('');
-    setShowApprovalModal(true);
+    
+    if (paymentMethod === 'UPI') {
+      setShowUPIModal(true);
+    } else {
+      setShowApprovalModal(true);
+    }
   };
 
   // Perform checkout and delete auto-saved draft
@@ -1031,6 +1044,20 @@ export default function POSBilling({
                     />
                     <span>⚖️ Split (Cash + Credit)</span>
                   </label>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: '500', color: 'var(--text-primary)', fontSize: '13px' }}>
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="UPI"
+                      checked={paymentMethod === 'UPI'}
+                      onChange={() => {
+                        setPaymentMethod('UPI');
+                        setError('');
+                      }}
+                      style={{ width: '15px', height: '15px', accentColor: 'var(--primary)' }}
+                    />
+                    <span>📱 UPI QR Code</span>
+                  </label>
                 </div>
               </div>
 
@@ -1517,6 +1544,18 @@ export default function POSBilling({
             setShowCameraScanner(false);
           }}
           onClose={() => setShowCameraScanner(false)}
+        />
+      )}
+      {showUPIModal && user?.upiId && (
+        <UPIPaymentModal
+          upiId={user.upiId}
+          storeName={user.storeName || 'ShopPulse Store'}
+          amount={subtotal}
+          onConfirm={() => {
+            setShowUPIModal(false);
+            executeCheckout();
+          }}
+          onClose={() => setShowUPIModal(false)}
         />
       )}
     </div>

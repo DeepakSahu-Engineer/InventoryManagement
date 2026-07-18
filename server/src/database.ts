@@ -8,6 +8,7 @@ export interface User {
   storeName: string;
   password?: string;
   currency?: string; // 'INR' | 'USD'
+  upiId?: string;
   inactivityTimeout?: number;
   backupInterval?: 'never' | 'weekly' | 'monthly' | 'yearly';
   lastBackupDate?: string;
@@ -75,7 +76,7 @@ export interface StockTransaction {
   date: string;
   partyId: string | null; // customerId or supplierId or null
   partyType: 'customer' | 'supplier' | 'direct';
-  paymentMethod: 'CASH' | 'CREDIT';
+  paymentMethod: 'CASH' | 'CREDIT' | 'UPI';
   notes: string;
   performedBy?: string;
   createdAt: string;
@@ -93,7 +94,7 @@ export interface LedgerEntry {
   balanceAfter: number;
   description: string;
   referenceId: string | null; // references stock transaction or payment receipt id
-  paymentMethod?: 'CASH' | 'CREDIT';
+  paymentMethod?: 'CASH' | 'CREDIT' | 'UPI';
   performedBy?: string;
   createdAt: string;
 }

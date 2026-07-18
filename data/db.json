@@ -25,7 +25,9 @@
       "createdAt": "2026-07-04T17:02:33.072Z",
       "password": "1015P@ssw0rd",
       "backupInterval": "weekly",
-      "lastBackupDate": "2026-07-06T13:11:20.311Z"
+      "lastBackupDate": "2026-07-06T13:11:20.311Z",
+      "inactivityTimeout": 120,
+      "upiId": "deepak99811@okhdfcbank"
     },
     {
       "id": "usr_superadmin",
@@ -390,7 +392,7 @@
     {
       "id": "auto_pos_draft",
       "partyId": null,
-      "paymentMethod": "CASH",
+      "paymentMethod": "UPI",
       "items": [
         {
           "itemId": "item_ofymf7rxn",
@@ -402,7 +404,7 @@
       ],
       "notes": "",
       "isAutoSaved": true,
-      "createdAt": "2026-07-18T07:37:18.458Z"
+      "createdAt": "2026-07-18T07:53:46.036Z"
     }
   ],
   "licenseConfig": {

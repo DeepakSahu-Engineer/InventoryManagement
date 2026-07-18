@@ -330,7 +330,7 @@ app.post('/api/auth/login', (req, res) => {
     });
 });
 app.put('/api/auth/profile', (req, res) => {
-    const { userId, name, storeName, currency, password, inactivityTimeout, backupInterval, lastBackupDate } = req.body;
+    const { userId, name, storeName, currency, password, inactivityTimeout, backupInterval, lastBackupDate, upiId } = req.body;
     if (!userId) {
         return res.status(400).json({ error: 'User ID is required.' });
     }
@@ -355,6 +355,8 @@ app.put('/api/auth/profile', (req, res) => {
         updates.backupInterval = backupInterval;
     if (lastBackupDate)
         updates.lastBackupDate = lastBackupDate;
+    if (upiId !== undefined)
+        updates.upiId = upiId;
     const updatedUser = database_1.db.updateUser(userId, updates);
     // If storeName was updated, update all other users' storeName to keep them grouped
     if (storeName && storeName !== oldStoreName) {
@@ -923,7 +925,7 @@ app.post('/api/sales/checkout', (req, res) => {
         return res.status(400).json({ error: 'At least one catalog item is required for checkout.' });
     }
     const transactionDate = date || new Date().toISOString();
-    const payMethod = paymentMethod === 'CASH' ? 'CASH' : paymentMethod === 'CREDIT' ? 'CREDIT' : 'SPLIT';
+    const payMethod = paymentMethod === 'CASH' ? 'CASH' : paymentMethod === 'CREDIT' ? 'CREDIT' : paymentMethod === 'UPI' ? 'UPI' : 'SPLIT';
     // 1. First Pass: Validate inventory and retrieve items
     const itemsToProcess = [];
     for (const cartItem of items) {

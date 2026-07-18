@@ -30,6 +30,7 @@ export default function Settings({ user, onRefreshUser, onRefreshData, licenseAc
   const [password, setPassword] = useState(user?.password || '');
   const [inactivityTimeout, setInactivityTimeout] = useState(user?.inactivityTimeout !== undefined ? user.inactivityTimeout : 120);
   const [backupInterval, setBackupInterval] = useState(user?.backupInterval || 'weekly');
+  const [upiId, setUpiId] = useState(user?.upiId || '');
 
   // Transparency: local-only preference stored in localStorage (0–100)
   const savedTransparency = () => {
@@ -108,6 +109,7 @@ export default function Settings({ user, onRefreshUser, onRefreshData, licenseAc
       setPassword(user.password || '');
       setInactivityTimeout(user.inactivityTimeout !== undefined ? user.inactivityTimeout : 120);
       setBackupInterval(user.backupInterval || 'weekly');
+      setUpiId(user.upiId || '');
     }
     fetchStoreUsers();
   }, [user]);
@@ -132,7 +134,8 @@ export default function Settings({ user, onRefreshUser, onRefreshData, licenseAc
           currency,
           password,
           inactivityTimeout,
-          backupInterval
+          backupInterval,
+          upiId
         })
       });
       
@@ -401,6 +404,17 @@ export default function Settings({ user, onRefreshUser, onRefreshData, licenseAc
                   ⚠️ Store name cannot be modified after product license activation.
                 </span>
               )}
+            </div>
+
+            <div className="form-group">
+              <label>Store UPI ID (for receiving UPI payments)</label>
+              <input
+                type="text"
+                value={upiId}
+                onChange={(e) => setUpiId(e.target.value)}
+                placeholder="e.g. storename@okaxis, 9876543210@upi"
+                className="form-input"
+              />
             </div>
 
             <div className="form-group">
