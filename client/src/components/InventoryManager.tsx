@@ -7,8 +7,12 @@ import {
   Trash2,
   X,
   AlertCircle,
-  Edit
+  Edit,
+  Barcode,
+  Camera
 } from 'lucide-react';
+import BarcodeLabelModal from './BarcodeLabelModal';
+import BarcodeCameraScanner from './BarcodeCameraScanner';
 
 interface InventoryManagerProps {
   items: any[];
@@ -84,6 +88,12 @@ export default function InventoryManager({
 
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Barcode / Scanner States
+  const [showLabelModal, setShowLabelModal] = useState(false);
+  const [barcodeItem, setBarcodeItem] = useState<any>(null);
+  const [showCameraScanner, setShowCameraScanner] = useState(false);
+  const [scannerTarget, setScannerTarget] = useState<'search' | 'sku'>('search');
 
   // Filter Categories
   const categories = ['All', ...Array.from(new Set(items.map(i => i.category || 'General')))];
@@ -318,8 +328,26 @@ export default function InventoryManager({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="form-input"
-            style={styles.searchInput}
+            style={{ ...styles.searchInput, paddingRight: '40px' }}
           />
+          <button
+            onClick={() => { setScannerTarget('search'); setShowCameraScanner(true); }}
+            style={{
+              position: 'absolute',
+              right: '8px',
+              background: 'none',
+              border: 'none',
+              color: 'var(--primary)',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '6px'
+            }}
+            title="Scan SKU using camera"
+          >
+            <Camera size={18} />
+          </button>
         </div>
 
         <div style={styles.filterActions}>
@@ -424,6 +452,13 @@ export default function InventoryManager({
                       <td style={{ textAlign: 'right' }}>
                         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
                           <button
+                            onClick={() => { setBarcodeItem(item); setShowLabelModal(true); }}
+                            style={{ ...styles.deleteIconButton, color: '#38bdf8' }}
+                            title="Generate Barcode Label"
+                          >
+                            <Barcode size={16} />
+                          </button>
+                          <button
                             onClick={() => openEditModal(item)}
                             style={{ ...styles.deleteIconButton, color: 'var(--primary)' }}
                             title="Edit Item"
@@ -489,13 +524,36 @@ export default function InventoryManager({
 
                 <div className="form-group">
                   <label>SKU (Auto-Generated if blank)</label>
-                  <input
-                    type="text"
-                    value={itemSku}
-                    onChange={(e) => setItemSku(e.target.value)}
-                    placeholder="e.g. PAN40"
-                    className="form-input"
-                  />
+                  <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                    <input
+                      type="text"
+                      value={itemSku}
+                      onChange={(e) => setItemSku(e.target.value)}
+                      placeholder="e.g. PAN40"
+                      className="form-input"
+                      style={{ paddingRight: '40px', width: '100%' }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => { setScannerTarget('sku'); setShowCameraScanner(true); }}
+                      style={{
+                        position: 'absolute',
+                        right: '8px',
+                        background: 'none',
+                        border: 'none',
+                        color: 'var(--primary)',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '6px',
+                        zIndex: 10
+                      }}
+                      title="Scan barcode for SKU"
+                    >
+                      <Camera size={18} />
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -895,6 +953,31 @@ export default function InventoryManager({
             </form>
           </div>
         </div>
+      )}
+
+      {showLabelModal && barcodeItem && (
+        <BarcodeLabelModal
+          item={barcodeItem}
+          storeName={user?.storeName || 'ShopPulse'}
+          onClose={() => {
+            setShowLabelModal(false);
+            setBarcodeItem(null);
+          }}
+        />
+      )}
+
+      {showCameraScanner && (
+        <BarcodeCameraScanner
+          onScan={(scannedSku) => {
+            if (scannerTarget === 'search') {
+              setSearchTerm(scannedSku);
+            } else {
+              setItemSku(scannedSku);
+            }
+            setShowCameraScanner(false);
+          }}
+          onClose={() => setShowCameraScanner(false)}
+        />
       )}
     </div>
   );

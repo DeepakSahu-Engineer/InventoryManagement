@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Trash2, ShoppingBag, ShieldAlert } from 'lucide-react';
+import { Search, Trash2, ShoppingBag, ShieldAlert, Camera } from 'lucide-react';
+import BarcodeCameraScanner from './BarcodeCameraScanner';
 
 interface PurchaseBillingProps {
   items: any[];
@@ -93,6 +94,7 @@ export default function PurchaseBilling({
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showApprovalModal, setShowApprovalModal] = useState(false);
+  const [showCameraScanner, setShowCameraScanner] = useState(false);
 
   // Custom discard-confirmation dialog state
   const [discardTarget, setDiscardTarget] = useState<any>(null);
@@ -219,6 +221,14 @@ export default function PurchaseBilling({
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault();
+      const term = searchTerm.trim().toUpperCase();
+      const exactSkuMatch = items.find(item => item.sku.toUpperCase() === term);
+      if (exactSkuMatch) {
+        addToCart(exactSkuMatch);
+        setSearchTerm('');
+        return;
+      }
+
       if (filteredItems.length > 0) {
         addToCart(filteredItems[0]);
         setSearchTerm('');
@@ -796,8 +806,27 @@ export default function PurchaseBilling({
                   onChange={(e) => setSearchTerm(e.target.value)}
                   onKeyDown={handleSearchKeyDown}
                   className="form-input"
-                  style={{ paddingLeft: '38px' }}
+                  style={{ paddingLeft: '38px', paddingRight: '40px' }}
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowCameraScanner(true)}
+                  style={{
+                    position: 'absolute',
+                    right: '8px',
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--primary)',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '6px'
+                  }}
+                  title="Scan SKU using camera"
+                >
+                  <Camera size={18} />
+                </button>
               </div>
               
               <select
@@ -2081,7 +2110,21 @@ export default function PurchaseBilling({
           </div>
         </div>
       )}
-
+      {showCameraScanner && (
+        <BarcodeCameraScanner
+          onScan={(scannedSku) => {
+            const foundItem = items.find(item => item.sku.toUpperCase() === scannedSku.trim().toUpperCase());
+            if (foundItem) {
+              addToCart(foundItem);
+              showToast(`Added ${foundItem.name} to purchase list.`, 'success');
+            } else {
+              showToast(`Item with SKU "${scannedSku}" not found.`, 'error');
+            }
+            setShowCameraScanner(false);
+          }}
+          onClose={() => setShowCameraScanner(false)}
+        />
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Plus, Minus, Trash2, ShoppingCart, ShieldAlert } from 'lucide-react';
+import { Search, Plus, Minus, Trash2, ShoppingCart, ShieldAlert, Camera } from 'lucide-react';
+import BarcodeCameraScanner from './BarcodeCameraScanner';
 
 interface POSBillingProps {
   items: any[];
@@ -63,6 +64,7 @@ export default function POSBilling({
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showApprovalModal, setShowApprovalModal] = useState(false);
+  const [showCameraScanner, setShowCameraScanner] = useState(false);
 
   const categories = ['All', ...Array.from(new Set(items.map(i => i.category || 'General')))];
 
@@ -152,6 +154,14 @@ export default function POSBilling({
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault();
+      const term = searchTerm.trim().toUpperCase();
+      const exactSkuMatch = items.find(item => item.sku.toUpperCase() === term);
+      if (exactSkuMatch) {
+        addToCart(exactSkuMatch);
+        setSearchTerm('');
+        return;
+      }
+
       if (filteredItems.length > 0) {
         const inStockMatch = filteredItems.find(item => {
           const unitSize = item.unitSize && item.unitSize > 0 ? item.unitSize : 1;
@@ -586,8 +596,27 @@ export default function POSBilling({
                 onChange={(e) => setSearchTerm(e.target.value)}
                 onKeyDown={handleSearchKeyDown}
                 className="form-input"
-                style={{ paddingLeft: '38px' }}
+                style={{ paddingLeft: '38px', paddingRight: '40px' }}
               />
+              <button
+                type="button"
+                onClick={() => setShowCameraScanner(true)}
+                style={{
+                  position: 'absolute',
+                  right: '8px',
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--primary)',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '6px'
+                }}
+                title="Scan SKU using camera"
+              >
+                <Camera size={18} />
+              </button>
             </div>
             
             <select
@@ -1475,6 +1504,21 @@ export default function POSBilling({
         </div>
       )}
 
+      {showCameraScanner && (
+        <BarcodeCameraScanner
+          onScan={(scannedSku) => {
+            const foundItem = items.find(item => item.sku.toUpperCase() === scannedSku.trim().toUpperCase());
+            if (foundItem) {
+              addToCart(foundItem);
+              showToast(`Added ${foundItem.name} to cart.`, 'success');
+            } else {
+              showToast(`Item with SKU "${scannedSku}" not found.`, 'error');
+            }
+            setShowCameraScanner(false);
+          }}
+          onClose={() => setShowCameraScanner(false)}
+        />
+      )}
     </div>
   );
 }

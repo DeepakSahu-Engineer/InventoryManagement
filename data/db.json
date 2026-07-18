@@ -65,7 +65,7 @@
       "quantity": 62,
       "minStockLevel": 5,
       "price": 100,
-      "cost": 90,
+      "cost": 80,
       "supplierId": null,
       "packSize": "10",
       "company": "",
@@ -78,7 +78,7 @@
       "alert": false,
       "hsnCode": "3004",
       "createdAt": "2026-07-07T07:59:43.816Z",
-      "updatedAt": "2026-07-07T15:19:32.871Z"
+      "updatedAt": "2026-07-18T07:36:34.074Z"
     }
   ],
   "suppliers": [
@@ -359,8 +359,52 @@
       "createdAt": "2026-07-07T15:19:29.619Z"
     }
   ],
-  "purchaseDrafts": [],
-  "posDrafts": [],
+  "purchaseDrafts": [
+    {
+      "id": "auto_purchase_draft",
+      "partyId": null,
+      "paymentMethod": "CASH",
+      "items": [
+        {
+          "itemId": "item_ofymf7rxn",
+          "name": "ACECLO plus",
+          "sku": "SKU-183816",
+          "quantity": 1,
+          "unitPrice": 90,
+          "batchNumber": "",
+          "expiryDate": "",
+          "hsn": "300490",
+          "discountPercent": 0,
+          "gstPercent": 5,
+          "sellingPrice": 100,
+          "schemePercent": 0,
+          "freeQty": 0
+        }
+      ],
+      "notes": "",
+      "isAutoSaved": true,
+      "createdAt": "2026-07-18T07:35:16.628Z"
+    }
+  ],
+  "posDrafts": [
+    {
+      "id": "auto_pos_draft",
+      "partyId": null,
+      "paymentMethod": "CASH",
+      "items": [
+        {
+          "itemId": "item_ofymf7rxn",
+          "name": "ACECLO plus",
+          "sku": "SKU-183816",
+          "quantity": 10,
+          "unitPrice": 100
+        }
+      ],
+      "notes": "",
+      "isAutoSaved": true,
+      "createdAt": "2026-07-18T07:37:18.458Z"
+    }
+  ],
   "licenseConfig": {
     "firstRunDate": "2026-07-06T12:33:45.545Z",
     "isActivated": false
